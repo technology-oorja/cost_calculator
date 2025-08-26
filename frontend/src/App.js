@@ -1,4 +1,3 @@
-// App.js
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './App.css';
@@ -101,7 +100,6 @@ Final Cost,₹${calculation.totalCost}`;
   const downloadExcel = () => {
     if (!calculation) return;
 
-    // Create a simple HTML table that Excel can parse
     const excelContent = `
       <table>
         <tr><td><b>Oorja Development Solutions</b></td></tr>
@@ -352,5 +350,6 @@ Final Cost,₹${calculation.totalCost}`;
     </div>
   );
 }
+
 
 export default App;
