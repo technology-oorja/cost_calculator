@@ -1,4 +1,3 @@
-// server.js
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -35,7 +34,6 @@ app.get('/', (req, res) => {
   res.json({ message: 'Cost Calculator API is running!' });
 });
 
-// Get dropdown options from spreadsheet
 app.get('/api/dropdown-options', async (req, res) => {
   try {
     const doc = await initGoogleSheets();
@@ -68,14 +66,12 @@ app.get('/api/dropdown-options', async (req, res) => {
   }
 });
 
-// Calculate cost based on selections
 app.post('/api/calculate-cost', async (req, res) => {
   try {
     const { vendor, pumpCapacity, pumpType, meterHead, quantity, transportDistance } = req.body;
 
     const doc = await initGoogleSheets();
     
-    // Find matching product in Detail sheet
     const detailSheet = doc.sheetsByTitle['Detail'];
     const detailRows = await detailSheet.getRows();
     
@@ -95,13 +91,11 @@ app.post('/api/calculate-cost', async (req, res) => {
     const marginPercent = parseFloat(matchingProduct.get('Margin (%)')) || 0;
     const gstPercent = parseFloat(matchingProduct.get('GST (%)')) || 0;
 
-    // Get transport charge
     const transportSheet = doc.sheetsByTitle['Transport'];
     const transportRows = await transportSheet.getRows();
     const transportRow = transportRows.find(row => row.get('Distance') === transportDistance);
     const transportCharge = transportRow ? parseFloat(transportRow.get('Transport Charge')) || 0 : 0;
 
-    // Perform calculations
     const sellingPrice = baseCost + (baseCost * marginPercent / 100);
     const subtotal = sellingPrice * quantity;
     const preTaxTotal = subtotal + transportCharge;
@@ -136,4 +130,5 @@ app.post('/api/calculate-cost', async (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
+
 });
